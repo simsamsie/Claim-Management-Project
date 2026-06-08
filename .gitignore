@@ -43,3 +43,6 @@ target/
 .settings/
 .idea/
 .vscode/
+
+**/.angular/cache/
+**/.angular/
