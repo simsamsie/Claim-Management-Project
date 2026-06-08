@@ -1,0 +1,36 @@
+<div class="album py-4 bg-light">
+<div class="container" style="border: 3px solid black; margin-left: 350px; width: 800px; padding: 20px; border-radius: 8px; background-image: linear-gradient(#5e9b91,#a6c8c2);">
+  <div class="text-center mb-5 font-weight-bold"> Create New Claim</div>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="policyNo">Policy No</label>
+      <div  formGroupName="policyDTO">
+        <input type="text" class="form-control" id="policyNo" formControlName="policyNo" placeholder="Please Enter Policy No">
+        
+        
+      </div>
+
+    </div>
+    <div class="form-group">
+        <label for="estimatedLoss">Estimated Loss</label>
+          <input type="number" class="form-control" id="estimatedLoss" formControlName="estimatedLoss" placeholder="Estimated Loss">
+         
+    </div>
+    <div class="form-group">
+        <label for="dateOfAccident">Date of Accident</label>
+          <input type="date" class="form-control" id="dateOfAccident" formControlName="dateOfAccident" placeholder="Date of Accident">
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+
+  <div class="alert alert-success alert-dismissible" *ngIf="successShowAlert">
+    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+    <strong> {{message}}</strong> 
+  </div>
+
+  <div class="alert alert-danger alert-dismissible" *ngIf="errorShowAlert">
+    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+    <strong> Error occured </strong> {{message}}
+  </div>
+</div>
+</div>

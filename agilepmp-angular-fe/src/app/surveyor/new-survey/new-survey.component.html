@@ -1,0 +1,57 @@
+<div class="album py-4 bg-light">
+
+    <div class="container" style="border: 3px solid black; margin-left: 350px; width: 800px; padding: 20px; border-radius: 8px; background-image: linear-gradient(#5e9b91,#a6c8c2);">
+      <div class="text-center mb-5 font-weight-bold"> Create New Survey Report</div>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="claimId">Claim Id</label>
+            <input type="text" class="form-control" id="claimId" formControlName="claimId" placeholder="Please Enter Claim Id">
+            
+    
+        </div>
+        <div class="form-group">
+            <label for="policyNo">Policy No</label>
+              <input type="text" class="form-control" id="policyNo" formControlName="policyNo" placeholder="Please enter Policy No">
+        </div>
+        <div class="form-group">
+            <label for="labourCharges">Labour Charges</label>
+              <input type="number" class="form-control" id="labourCharges" formControlName="labourCharges" placeholder="Please enter Labour Charges">
+        </div>
+
+        <div class="form-group">
+            <label for="partsCost">Parts Cost</label>
+              <input type="number" class="form-control" id="partsCost" formControlName="partsCost" placeholder="Please enter Parts Cost">
+        </div>
+
+        <div class="form-group">
+            <label for="policyClass">Policy Class</label>
+              <input type="number" class="form-control" id="policyClass" formControlName="policyClass" placeholder="Please enter Policy Class">
+        </div>
+
+        <div class="form-group">
+            <label for="depreciationCost">Depreciation Cost</label>
+              <input type="number" class="form-control" id="depreciationCost" formControlName="depreciationCost" placeholder="Please enter Depreciaition Cost">
+        </div>
+
+        <div class="form-group">
+            <label for="totalAmount">Total Amount</label>
+              {{form.get('labourCharges')!.value*1+form.get('partsCost')!.value*1+form.get('depreciationCost')!.value*1-form.get('policyClass')!.value*1}}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    
+      <div class="alert alert-success alert-dismissible" *ngIf="successShowAlert">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        <strong> {{message}}</strong> 
+      </div>
+    
+      <div class="alert alert-danger alert-dismissible" *ngIf="errorShowAlert">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        <strong> Error occured </strong> {{message}}
+      </div>
+      
+    </div>
+
+    
+    </div>

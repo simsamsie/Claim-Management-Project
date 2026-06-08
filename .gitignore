@@ -1,0 +1,45 @@
+# Angular
+node_modules/
+dist/
+
+# Spring Boot
+target/
+
+# IDE
+.classpath
+.project
+.settings/
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Environment files
+.env
+
+node_modules/
+dist/
+target/
+
+.classpath
+.project
+.settings/
+
+.idea/
+.vscode/
+
+*.log
+
+
+.metadata/
+**/.metadata/
+**/target/
+**/node_modules/
+**/dist/
+*.log
+.classpath
+.project
+.settings/
+.idea/
+.vscode/

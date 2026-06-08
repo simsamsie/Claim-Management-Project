@@ -1,0 +1,68 @@
+<div class="py-4 bg-light">
+    <div class="container" >
+        <div class="text-center mb-5 font-weight-bold"> Claims List</div>
+        
+        <div class="row mb-5">
+            <div class="col-sm-3">
+            </div>
+            <div class="col-sm-6 text-center">
+               <button (click)="getClaimList()" class="btn btn-primary">Get Claim List</button>
+            </div>
+            <div class="col-sm-3">
+            </div>
+        </div>
+
+
+        <table class="table mb-1" *ngIf="showTable">
+            <thead>
+              <tr>
+                <th scope="col">Claim Id</th>
+                <th scope="col">Policy No</th>
+                <th scope="col">Claim Status</th>
+                <th scope="col">Estimated Loss</th>
+                <th scope="col">Date of Accident</th>
+                <th scope="col">Amount Approved by Surveyor</th>
+                <th scope="col">Surveyor</th>
+                <th scope="col">Surveyor Fees</th>
+                <th scope="col">Update</th>
+                <th scope="col">Release Surveyor Fees</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let claimStatus of claimList">
+                <td>{{claimStatus.claimId}}</td>
+                <td>{{claimStatus.policyDTO.policyNo}}</td>
+                <td>
+                    <span *ngIf="claimStatus.claimStatus">OPEN</span>
+                    <span *ngIf="!claimStatus.claimStatus">CLOSED</span>
+                </td>
+                <td>{{claimStatus.estimatedLoss}}</td>
+                <td>{{claimStatus.dateOfAccident}}</td>
+                <td>
+                        <span *ngIf="claimStatus.amountApprovedBySurveyor">APPROVED</span>
+                        <span *ngIf="!claimStatus.amountApprovedBySurveyor">PENDING</span>
+                    </td>
+                <td>{{claimStatus?.surveyorDTO?.lastName}},{{claimStatus?.surveyorDTO?.firstName}}</td>
+                <td>{{claimStatus?.feesDTO?.fees}}</td>
+                <td> <button type="button" style="background-color: rgb(97, 97, 152);" class="btn btn-secondary" routerLink="/insurance-company/edit-claim/{{claimStatus.claimId}}">
+                    Update
+                </button>  </td>
+                <td> <button type="button" style="background-color: rgb(96, 146, 129);" class="btn btn-secondary" routerLink="/insurance-company/release-fees/{{claimStatus.claimId}}">
+                   Release Fees
+                </button>  </td>
+              </tr>
+            </tbody>
+          </table>
+
+    
+      <div class="alert alert-success alert-dismissible" *ngIf="successShowAlert">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        <strong> {{message}}</strong> 
+      </div>
+    
+      <div class="alert alert-danger alert-dismissible" *ngIf="errorShowAlert">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        <strong> Error occured </strong> {{message}}
+      </div>
+    </div>
+</div>

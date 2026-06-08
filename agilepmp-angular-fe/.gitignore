@@ -1,0 +1,19 @@
+node_modules/
+dist/
+target/
+.classpath
+.project
+.settings/
+
+# IntelliJ
+.idea/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Environment
+.env
+node_modules

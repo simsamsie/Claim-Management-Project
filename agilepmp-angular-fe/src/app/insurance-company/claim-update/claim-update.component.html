@@ -1,0 +1,71 @@
+<div class="album py-4 bg-light">
+    <div class="container">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="policyNo">Policy No</label>
+          <div  formGroupName="policyDTO">
+            <input type="text" class="form-control" id="policyNo" formControlName="policyNo" placeholder="Please Enter Policy No" readonly>
+            
+            
+          </div>
+    
+        </div>
+        <div class="form-group">
+            <label for="estimatedLoss">Estimated Loss</label>
+              <input type="number" class="form-control" id="estimatedLoss" formControlName="estimatedLoss" placeholder="Estimated Loss" readonly>
+             
+        </div>
+        <div class="form-group">
+            <label for="dateOfAccident">Date of Accident</label>
+              <input type="date" class="form-control" id="dateOfAccident" formControlName="dateOfAccident" placeholder="Date of Accident" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="dateOfAccident">Claim Status</label>
+              <input type="date" class="form-control" id="dateOfAccident" formControlName="dateOfAccident" placeholder="Date of Accident" readonly>
+        </div>
+        <div class="form-group">
+            <label for="year">Claim Status</label>
+            <select class="form-control" id="year" formControlName="claimStatus">
+            <option *ngFor="let cs of claimsStatusList" [value]="cs.value">
+                {{cs.name}}</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="year">Surveyor</label>
+            <div  formGroupName="surveyorDTO">
+            <select class="form-control" id="year" formControlName="surveyorId"  [disabled]="isDisabled">
+            <option *ngFor="let srv of surveyList" [value]="srv.surveyorId" [disabled]="isDisabled">
+                {{srv.lastName}},{{srv.firstName}}</option>
+            </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="amountApprovedBySurveyor">Amount Approved by Surveyor</label>
+              <input type="number" class="form-control" id="amountApprovedBySurveyor" formControlName="amountApprovedBySurveyor" readonly>
+        </div>
+
+        <div class="form-group" *ngIf="showInsuranceApproval">
+            <label for="insuranceCompanyApproval">Insurance Company Approval for Amount by Surveyor</label>
+            <select class="form-control" id="year" formControlName="insuranceCompanyApproval">
+                <option *ngFor="let insApp of insApprovalList" [value]="insApp.value" [disabled]="isDisabled">
+                    {{insApp.name}}</option>
+                </select>    
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    
+      <div class="alert alert-success alert-dismissible" *ngIf="successShowAlert">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        <strong> {{message}}</strong> 
+      </div>
+    
+      <div class="alert alert-danger alert-dismissible" *ngIf="errorShowAlert">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        <strong> Error occured </strong> {{message}}
+      </div>
+    </div>
+    </div>

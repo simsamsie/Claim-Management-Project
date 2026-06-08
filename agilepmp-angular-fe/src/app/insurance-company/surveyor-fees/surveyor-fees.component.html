@@ -1,0 +1,27 @@
+<div class="album py-4 bg-light">
+    <div class="container">
+        <div class="text-center mb-5 font-weight-bold"> Release Surveyor Fees</div>
+        <div class="row">
+            <div class="col-sm-6">
+                <label for="claimId">Claim Id:</label>
+                <input type="text" id="claimId" [(ngModel)]="id" readonly>
+        
+            </div>
+            <div class="col-sm-6">
+               <button (click)="releaseFees()" class="btn btn-primary">Release Surveyor Fees</button>
+            </div>
+
+        </div>
+    
+    
+      <div class="alert alert-success alert-dismissible" *ngIf="successShowAlert">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        <strong> {{message}}</strong> 
+      </div>
+    
+      <div class="alert alert-danger alert-dismissible" *ngIf="errorShowAlert">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        <strong> Error occured </strong> {{message}}
+      </div>
+    </div>
+</div>
